@@ -1,0 +1,13 @@
+# Normalize line endings — prevents CRLF issues between Windows dev
+# machines, hooks (trailing-whitespace, terraform_fmt), and Linux CI.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Binaries — never touch
+*.png binary
+*.jpg binary
+*.zip binary
+*.pdf binary

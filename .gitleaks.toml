@@ -1,0 +1,30 @@
+# Gitleaks configuration
+# Extends the default ruleset (AWS keys, generic API keys, private keys, etc.)
+# and adds allowlisting for known-safe example files.
+
+title = "repo-hygiene-template gitleaks config"
+
+[extend]
+useDefault = true
+
+# --- Custom rule: catch hardcoded Terraform sensitive values ---
+[[rules]]
+id = "terraform-sensitive-assignment"
+description = "Possible hardcoded secret in Terraform variable assignment"
+regex = '''(?i)(password|secret|token|api_key|access_key)\s*=\s*"[^"$\{][^"]{7,}"'''
+path = '''\.tf(vars)?$'''
+tags = ["terraform", "secret"]
+
+[allowlist]
+description = "Known-safe files and patterns"
+paths = [
+    '''\.env\.example$''',
+    '''example\.tfvars$''',
+    '''(^|/)README\.md$''',
+    '''\.gitleaks\.toml$''',
+]
+regexes = [
+    '''EXAMPLE_PLACEHOLDER''',
+    '''AKIAIOSFODNN7EXAMPLE''',          # AWS docs example key
+    '''wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY''',  # AWS docs example secret
+]

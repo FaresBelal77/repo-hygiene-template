@@ -1,0 +1,84 @@
+# ============================================================
+# Repo Hygiene Template — .gitignore
+# Covers: Terraform, AWS credentials, secrets, local tooling
+# ============================================================
+
+# --- Terraform state (NEVER commit — contains secrets in plaintext) ---
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl.backup
+crash.log
+crash.*.log
+
+# --- Terraform variable files that may hold secrets ---
+*.tfvars
+*.tfvars.json
+!example.tfvars
+!*.auto.tfvars.example
+
+# --- Terraform plans (can embed sensitive values) ---
+*.tfplan
+*.plan.out
+
+# --- Terraform local overrides (often hold credentials) ---
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# NOTE: .terraform.lock.hcl should be COMMITTED (it pins provider
+# versions/hashes — supply-chain integrity). It is intentionally
+# NOT ignored here.
+
+# --- Keys & certificates ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+id_rsa*
+id_ed25519*
+*.ppk
+
+# --- Environment / secrets files ---
+.env
+.env.*
+!.env.example
+*.secret
+secrets.yml
+secrets.yaml
+credentials
+.aws/credentials
+
+# --- Cloud CLI / SDK local config ---
+.aws/
+.azure/
+kubeconfig
+*.kubeconfig
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- Node ---
+node_modules/
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# --- Logs & temp ---
+*.log
+tmp/
+.cache/
